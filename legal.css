@@ -1,0 +1,51 @@
+/* The plain pages: privacy, terms, delete account. Same paper, ink and type as the main page. */
+:root {
+  --desk: #F2EDE3;
+  --paper: #FCFAF5;
+  --grid: rgba(37,34,31,.075);
+  --ink: #25221F;
+  --ink-soft: #6B645B;
+  --line: #DED6C8;
+  --stamp-deep: #B34728;
+  --pen: #2D4A8A;
+  --shadow: 0 3px 6px rgba(59,47,34,.14), 0 1px 2px rgba(59,47,34,.08);
+  --display: 'Archivo Black', 'Arial Black', sans-serif;
+  --serif: 'Instrument Serif', Georgia, serif;
+  --type: 'Courier Prime', 'Courier New', monospace;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: var(--desk);
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 22px 22px;
+  color: var(--ink);
+  font-family: var(--type);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  padding: 0 16px 48px;
+}
+a { color: var(--pen); text-underline-offset: 3px; }
+a:focus-visible { outline: 3px solid var(--stamp-deep); outline-offset: 3px; border-radius: 4px; }
+
+.top, .sheet, .foot { max-width: 720px; margin: 0 auto; }
+.top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 20px; padding: 18px 0; }
+.brand { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-family: var(--display); font-size: 20px; color: var(--ink); text-decoration: none; }
+.brand img { border-radius: 9px; }
+.top nav { display: flex; flex-wrap: wrap; gap: 4px 18px; }
+.top nav a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); font-weight: 700; font-size: 14px; }
+.top nav a[aria-current="page"] { text-decoration-thickness: 3px; text-decoration-color: var(--stamp-deep); }
+
+.sheet { background: var(--paper); border-radius: 6px; box-shadow: var(--shadow); padding: 28px 22px 34px; }
+@media (min-width: 720px) { .sheet { padding: 44px 56px 52px; } }
+h1 { font-family: var(--display); font-size: clamp(30px, 7vw, 44px); line-height: 1.08; letter-spacing: -.01em; }
+h1 em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spacing: 0; }
+.meta { color: var(--ink-soft); font-size: 14px; margin: 10px 0 22px; }
+h2 { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 28px; line-height: 1.2; margin: 34px 0 10px; padding-top: 18px; border-top: 1px solid var(--line); }
+p { margin: 0 0 12px; max-width: 64ch; }
+ul, ol { margin: 0 0 12px; padding-left: 22px; max-width: 64ch; }
+li { margin: 0 0 8px; }
+strong { font-weight: 700; }
+
+.foot { padding: 22px 0 0; color: var(--ink-soft); font-size: 14px; }
+.foot a { color: var(--ink); display: inline-block; padding: 12px 0; }
