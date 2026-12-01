@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pocketful: Scrapbook Journal</title>
-<meta name="description" content="A scrapbook journal for your whole life. Photos, moods, habits and more, tucked into monthly pockets. Private by default: your pages stay on your phone.">
+<meta name="description" content="A scrapbook journal for your whole life. Photos, moods, habits and more, tucked into monthly pockets. Private by default: your pages stay on your device.">
 <meta property="og:title" content="Pocketful: Scrapbook Journal">
 <meta property="og:description" content="A scrapbook journal for your whole life. Photos, moods, habits and more.">
 <meta property="og:image" content="https://henanmaliyakkal-creator.github.io/pocketful-site/img/icon.png">
@@ -55,7 +55,11 @@
   @media (min-width: 720px) { :root { --gutter: 40px; } }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
+  /* Sections further down wait hidden, tilted and wider than the screen until they scroll in.
+     Hiding that on the body alone still lets a finger drag the whole page sideways on a phone.
+     "clip" on both html and body stops it and, unlike "hidden" on both, leaves the sticky bar and
+     the pinned phone working. A browser too old to know "clip" skips those lines and behaves as before. */
+  html { scroll-behavior: smooth; overflow-x: clip; }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
   body {
     background: var(--desk);
@@ -67,6 +71,7 @@
     line-height: 1.55;
     -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
+    overflow-x: clip;
   }
   img { display: block; max-width: 100%; }
   a { color: inherit; text-underline-offset: 3px; }
@@ -137,6 +142,9 @@
   .slip.sent .row, .slip.sent small { display: none; }
   .slip.sent .done { display: block; }
   .slip.sent .done .rubber { margin: 10px 0 0; font-size: 15px; padding: 7px 10px; transform: rotate(-4deg); }
+  .hero .open-row { margin-top: 30px; }
+  .get .open-row { margin-top: 18px; }
+  .open-note { margin-top: 10px; max-width: 460px; font: 400 12.5px/1.5 var(--type); color: var(--ink-soft); }
   .hero .alt { margin-top: 16px; display: inline-flex; align-items: center; gap: 8px; font: 700 14px/1 var(--type); color: var(--ink); text-decoration: none; min-height: 44px; }
   .hero .alt:hover { text-decoration: underline; }
   .hero .alt svg { width: 18px; height: 18px; }
@@ -437,7 +445,7 @@
 </style>
 </head>
 <body>
-<a class="skip" href="#notify">Skip to sign-up</a>
+<a class="skip" href="#open">Skip to Open Pocketful</a>
 
 <nav>
   <div class="wrap">
@@ -447,7 +455,7 @@
       <li><a href="#tuck">What you can tuck in</a></li>
       <li><a href="#private">Private by default</a></li>
     </ul>
-    <a class="btn btn-stamp" href="#notify">Save me a page</a>
+    <a class="btn btn-stamp" href="https://pocketful.expo.app/">Open Pocketful</a>
   </div>
 </nav>
 
@@ -455,23 +463,15 @@
 <header class="hero" id="top">
   <div class="wrap">
     <div>
-      <span class="soon">coming soon to Android</span>
+      <span class="soon">now in your browser</span>
       <h1 class="headline">A scrapbook journal <i>for your whole life.</i></h1>
       <p class="lede prose">Tap <span class="plus">+</span> to tuck in a scrap: a photo, a note, a mood, a receipt. It lands on today’s page. Your scraps file themselves into monthly pockets, and habits, moods, money and plans live on the same pages. The small stuff and the big stuff end up in one place.</p>
 
-      <form class="slip" id="notify" action="https://formspree.io/f/mgakynkv" method="POST">
-        <span class="tape"></span>
-        <label for="email">Save me a page. Tell me when it’s out.</label>
-        <div class="row">
-          <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required placeholder="you@somewhere.com">
-          <button class="btn btn-stamp" type="submit">Save me a page</button>
-        </div>
-        <small>One email when Pocketful is out, and nothing else. No account, no list to unsubscribe from twice.</small>
-        <div class="done" aria-live="polite">Tucked in. We’ll write once, when it’s ready.<br><span class="rubber">SAVED</span></div>
-      </form>
+      <p class="open-row"><a class="btn btn-stamp" id="open" href="https://pocketful.expo.app/">Open Pocketful</a></p>
+      <p class="open-note">It opens in your browser, on a laptop, tablet or phone. No account, nothing to install.</p>
 
-      <a class="alt" href="#tour"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m10 8 5 4-5 4z"/></svg>Watch the two-minute tour</a>
-      <p class="fine hand"><svg viewBox="0 0 36 22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2 4c8 14 22 14 32 6M28 6l6 4-5 5"/></svg>free, no account needed, and your pages stay on your phone</p>
+      <a class="alt" href="#tour"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m10 8 5 4-5 4z"/></svg>Watch the 21-second video</a>
+      <p class="fine hand"><svg viewBox="0 0 36 22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2 4c8 14 22 14 32 6M28 6l6 4-5 5"/></svg>free, no account needed, and your pages stay on your device</p>
     </div>
 
     <div class="scene" aria-label="The Pocketful today page, with a few scraps around it. You can pick the scraps up and move them.">
@@ -479,7 +479,7 @@
         <div class="sticky" style="--z:20px">buy marigolds<br>call mum ✓</div>
         <div class="scrap polaroid" style="--z:110px"><span class="tape"></span><div class="pic"></div><span class="cap">lake, monsoon smell</span></div>
         <div class="scrap receipt" style="--z:80px"><b>POTTERY CLASS</b><div class="row"><span>wonky bowl</span><span>45</span></div><div class="row"><span>clay, extra</span><span>6</span></div><div class="row tot"><span>total</span><span>51</span></div></div>
-        <div class="phone"><div class="screen"><img src="img/today.jpg" alt="Today's page in Pocketful: a photo, a note, a mood and a spend tucked onto one page" width="390" height="844" draggable="false"></div></div>
+        <div class="phone"><div class="screen"><img src="img/today.jpg" alt="Today's page in Pocketful: two to-dos, a note, a mood and a receipt tucked onto one page" width="390" height="844" draggable="false"></div></div>
         <div class="scrap swatch" style="--z:130px"><div class="chip"></div><div class="cap"><span>today felt</span><i>sunny, proud</i></div></div>
         <div class="scrap punch" style="--z:95px"><div class="name">Drink water</div><div class="dots"><span class="on">✓</span><span class="on">✓</span><span class="on">✓</span><span class="on">✓</span><span class="on">✓</span><span></span><span></span></div></div>
       </div>
@@ -571,32 +571,32 @@
         <div class="row"><span>cab to #studio</span><span>6</span></div>
         <div class="row"><span>sketchbook</span><span>22</span></div>
         <div class="row tot"><span>this week</span><span>32</span></div>
-        <div class="scan">scan a receipt, it reads the total</div>
+        <div class="scan">in the phone app: scan a receipt, it reads the total</div>
         <p class="what">Type “12 lunch” and it’s filed. Spends sit on the page they belong to.</p>
       </div>
 
       <div class="todo" data-tilt>
         <h3>To-dos</h3>
         <ul><li class="done">send invoice</li><li>book pottery</li><li>water the fern</li></ul>
-        <div class="morning">Morning Note at 7:30, if you want it: what’s due, the era you’re in, a page from a year ago.</div>
+        <div class="morning">A Morning Note each day: what’s due, the era you’re in, a page from a year ago. The phone app can nudge you at 7:30.</div>
       </div>
 
       <div class="ask" data-tilt>
         <h3>Ask your pocket</h3>
         <div class="q">when did I last see @Maya?</div>
-        <p class="a"><b>Tuesday,</b> sunset from the terrace. Before that, dinner on the 3rd. Every answer shows its scraps. No AI needed, it runs on the phone.</p>
+        <p class="a"><b>Tuesday,</b> sunset from the terrace. Before that, dinner on the 3rd. Every answer shows its scraps. No AI needed, it runs on your device.</p>
       </div>
 
       <div class="us" data-tilt>
         <div>
           <h3>Us</h3>
-          <p>A space for two. Days side by side, each other’s mood as weather, postcards, and the Fridge for chores and shared lists.</p>
+          <p>A space for two, in the Circle tab. Days side by side, each other’s mood as weather, postcards, and the Fridge for chores and shared lists. Family and friends get circles of their own.</p>
           <div class="clocks"><span>you · 9:40</span><span>them · 17:10</span></div>
         </div>
         <div class="stampbox">post<br>card</div>
       </div>
 
-      <p class="lead">…and photos, notes and sticker cut-outs from anything you point the camera at.</p>
+      <p class="lead">…and photos and notes. In the phone app, sticker cut-outs from anything you point the camera at.</p>
     </div>
   </div>
 </section>
@@ -606,7 +606,7 @@
     <div>
       <h2 class="headline">Private <i>by default.</i></h2>
       <ul>
-        <li><b>Stays on your phone:</b>&nbsp;every scrap, photo and sticker, the back of each scrap, your habits, eras and goals. Ask and Morning Note count things locally, without a server.</li>
+        <li><b>Stays on your device:</b>&nbsp;every scrap, photo and sticker, the back of each scrap, your habits, eras and goals. Ask and Morning Note count things locally, without a server.</li>
         <li class="online"><b>Goes online only when you act:</b>&nbsp;signing in is optional. Share with Us sends that one scrap’s front, never its back.</li>
         <li><b>No account to make.</b>&nbsp;No ads, no tracking, nothing to pay for.</li>
       </ul>
@@ -614,7 +614,7 @@
     <div data-reveal class="stamp-wrap"><div class="stampcard" data-tilt>
       <span class="tape"></span>
       <p>A journal is the one place you should be able to write anything. So Pocketful doesn’t read your pages, doesn’t upload them, and doesn’t ask you to sign up before you can start.</p>
-      <span class="rubber">STAYS ON THIS PHONE</span>
+      <span class="rubber">STAYS ON YOUR DEVICE</span>
     </div></div>
   </div>
 </section>
@@ -624,26 +624,27 @@
     <div class="card" data-reveal>
       <span class="tape"></span>
       <div>
-        <h2 class="headline">Your first page <i>is almost ready.</i></h2>
-        <p class="prose">Pocketful is free, with no store and no account. Leave your email and we’ll send one note the day it’s out.</p>
-        <form class="slip" action="https://formspree.io/f/mgakynkv" method="POST">
+        <h2 class="headline">Your first page <i>is ready.</i></h2>
+        <p class="prose">Pocketful is free, with no store and no account. Open it in your browser and start today’s page.</p>
+        <p class="open-row"><a class="btn btn-stamp" href="https://pocketful.expo.app/">Open Pocketful</a></p>
+        <form class="slip" id="notify" action="https://formspree.io/f/mgakynkv" method="POST">
           <span class="tape"></span>
-          <label for="email2">Save me a page. Tell me when it’s out.</label>
+          <label for="email2">Want the Android app? Tell me when it’s out.</label>
           <div class="row">
             <input id="email2" name="email" type="email" autocomplete="email" inputmode="email" required placeholder="you@somewhere.com">
-            <button class="btn btn-stamp" type="submit">Save me a page</button>
+            <button class="btn btn-ink" type="submit">Tell me</button>
           </div>
-          <small>One email when Pocketful is out, and nothing else.</small>
+          <small>One email when the Android app is out, and nothing else.</small>
           <div class="done" aria-live="polite">Tucked in. We’ll write once, when it’s ready.<br><span class="rubber">SAVED</span></div>
         </form>
         <ul class="later">
-          <li><b>Android</b><span class="when">first, Pixel tested</span></li>
-          <li><b>iPhone</b><span class="when">after that</span></li>
-          <li><b>Laptop</b><span class="when">after that</span></li>
+          <li><b>In your browser</b><span class="when">now, on any device</span></li>
+          <li><b>Android app</b><span class="when">next, Pixel tested</span></li>
+          <li><b>iPhone app</b><span class="when">after that</span></li>
         </ul>
       </div>
-      <video id="tour" controls playsinline preload="metadata" poster="img/today.jpg" aria-label="A two-minute tour of Pocketful on a phone">
-        <source src="pocketful-how-to-mobile.mp4" type="video/mp4">
+      <video id="tour" controls playsinline preload="metadata" poster="img/video-poster.jpg" aria-label="Pocketful in 21 seconds: tap +, tuck in a scrap, it lands on today’s page, and months become pockets">
+        <source src="pocketful-in-21-seconds.mp4" type="video/mp4">
       </video>
     </div>
   </div>
