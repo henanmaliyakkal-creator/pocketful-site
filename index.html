@@ -7,7 +7,19 @@
 <meta name="description" content="A scrapbook journal for your whole life. Photos, moods, habits and more, tucked into monthly pockets. Private by default: your pages stay on your device.">
 <meta property="og:title" content="Pocketful: Scrapbook Journal">
 <meta property="og:description" content="A scrapbook journal for your whole life. Photos, moods, habits and more.">
-<meta property="og:image" content="https://henanmaliyakkal-creator.github.io/pocketful-site/img/icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pocketful">
+<meta property="og:url" content="https://henanmaliyakkal-creator.github.io/pocketful-site/">
+<!-- The picture a shared link shows (WhatsApp, Instagram, iMessage). The same one the web app uses. -->
+<meta property="og:image" content="https://henanmaliyakkal-creator.github.io/pocketful-site/img/share-preview.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pocketful: a scrapbook journal for your whole life, with a photo, a sticky note and a receipt taped to grid paper.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://henanmaliyakkal-creator.github.io/pocketful-site/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Pocketful", "alternateName": "Pocketful: Scrapbook Journal", "url": "https://pocketful.expo.app/", "description": "A scrapbook journal for your whole life. Photos, moods, habits and more, tucked into monthly pockets. Private by default: your pages stay on your device.", "applicationCategory": "LifestyleApplication", "operatingSystem": "Any, in a web browser", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "image": "https://henanmaliyakkal-creator.github.io/pocketful-site/img/share-preview.png"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is it free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. No ads, no tracking, and nothing to pay for."}}, {"@type": "Question", "name": "Do I need an account?", "acceptedAnswer": {"@type": "Answer", "text": "No. Open it and start writing. Signing in with Google is only for Circle, the private space you share with people you choose."}}, {"@type": "Question", "name": "Where is my journal kept?", "acceptedAnswer": {"@type": "Answer", "text": "On your device, in the browser you open Pocketful with. It is not sent to us, and we cannot read it."}}, {"@type": "Question", "name": "What if I clear my browser?", "acceptedAnswer": {"@type": "Answer", "text": "Clearing the browser’s saved data removes the journal. Download a copy from Your account first, and you can bring it back from that file."}}, {"@type": "Question", "name": "Is there a phone app?", "acceptedAnswer": {"@type": "Answer", "text": "An Android app is on its way. Until then the browser version works on a phone, and you can add it to your home screen from the browser’s menu."}}, {"@type": "Question", "name": "Does it sync between my devices?", "acceptedAnswer": {"@type": "Answer", "text": "Not yet. Each browser keeps its own journal. To move it, download a copy on one device and bring it back on the other."}}]}</script>
 <link rel="icon" href="img/icon.png">
 <meta name="theme-color" content="#FCFAF5">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -81,14 +93,15 @@
   .wrap { max-width: 1120px; margin: 0 auto; padding: 0 var(--gutter); }
 
   /* Headline idiom from the app: chunky bold line, serif italic line */
-  .headline { font-family: var(--display); font-weight: 400; line-height: .98; letter-spacing: -.015em; }
-  .headline i { display: block; font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 1.14em; letter-spacing: 0; line-height: .98; }
+  .headline { font-family: var(--display); font-weight: 400; line-height: .98; letter-spacing: -.015em; text-wrap: balance; }
+  .headline i { display: block; font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 1.14em; letter-spacing: 0; line-height: .98; text-wrap: balance; }
   .hand { font-family: var(--hand); font-weight: 500; color: var(--ink-soft); }
   .prose { color: var(--ink-soft); max-width: 44ch; }
   .prose b { color: var(--ink); font-weight: 700; }
 
   /* Buttons */
   .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; padding: 0 22px; border-radius: 999px; font: 700 15px/1 var(--type); text-decoration: none; cursor: pointer; border: 1.5px solid var(--ink); transition: transform .12s ease; }
+  @media (hover: hover) and (pointer: fine) { .btn:hover { transform: translateY(-1px); } }
   .btn:active { transform: translateY(1px) scale(.99); }
   .btn-ink { background: var(--ink); color: var(--paper); }
   .btn-stamp { background: var(--stamp-deep); border-color: var(--stamp-deep); color: #FFF8F2; }
@@ -142,6 +155,8 @@
   .slip.sent .row, .slip.sent small { display: none; }
   .slip.sent .done { display: block; }
   .slip.sent .done .rubber { margin: 10px 0 0; font-size: 15px; padding: 7px 10px; transform: rotate(-4deg); }
+  /* Phones: the first two sentences only. The sections below say the rest, and the picture of the app comes up the screen. */
+  @media (max-width: 599px) { .hero .lede .more { display: none; } }
   .hero .open-row { margin-top: 30px; }
   .get .open-row { margin-top: 18px; }
   .open-note { margin-top: 10px; max-width: 460px; font: 400 12.5px/1.5 var(--type); color: var(--ink-soft); }
@@ -333,6 +348,13 @@
   @keyframes la-pulse { from { opacity: .7; transform: scale(1); } to { opacity: 0; transform: scale(1.7); } }
 
   /* ---------- Private ---------- */
+  /* ---------- Questions ---------- */
+  .qa { margin-top: 30px; display: grid; gap: 22px 56px; }
+  @media (min-width: 760px) { .qa { grid-template-columns: 1fr 1fr; } }
+  .qa > div { padding-top: 16px; border-top: 1px dashed var(--line); }
+  .qa dt { font: 400 17px/1.25 var(--display); }
+  .qa dd { margin-top: 8px; max-width: 46ch; color: var(--ink-soft); font-size: 15px; }
+
   .private .wrap { display: grid; gap: 32px; align-items: center; }
   @media (min-width: 900px) { .private .wrap { grid-template-columns: 1fr 1fr; gap: 56px; } }
   .private ul { margin-top: 22px; list-style: none; display: grid; gap: 12px; max-width: 46ch; }
@@ -465,7 +487,7 @@
     <div>
       <span class="soon">now in your browser</span>
       <h1 class="headline">A scrapbook journal <i>for your whole life.</i></h1>
-      <p class="lede prose">Tap <span class="plus">+</span> to tuck in a scrap: a photo, a note, a mood, a receipt. It lands on today’s page. Your scraps file themselves into monthly pockets, and habits, moods, money and plans live on the same pages. The small stuff and the big stuff end up in one place.</p>
+      <p class="lede prose">Tap <span class="plus">+</span> to tuck in a scrap: a photo, a note, a mood, a receipt. It lands on today’s page.<span class="more"> Your scraps file themselves into monthly pockets, and habits, moods, money and plans live on the same pages. The small stuff and the big stuff end up in one place.</span></p>
 
       <p class="open-row"><a class="btn btn-stamp" id="open" href="https://pocketful.expo.app/">Open Pocketful</a></p>
       <p class="open-note">It opens in your browser, on a laptop, tablet or phone. No account, nothing to install.</p>
@@ -506,20 +528,20 @@
       <h2 class="headline">One button, <i>then it files itself.</i></h2>
       <p class="prose">There is nothing to set up. Open the app, tuck in your first scrap, and the pockets grow on their own.</p>
     </div>
-    <div class="steps" data-reveal>
+    <div class="steps" data-reveal role="group" aria-label="How it works, in three steps">
       <div class="step" data-tilt>
         <div class="sticky note"><span class="n">1</span>tap the orange +</div>
-        <div class="shot"><img src="img/capture.jpg" alt="The capture sheet: note, mood, spend, to-do, photo and scan" loading="lazy"></div>
+        <div class="shot"><img src="img/capture.jpg" alt="The capture sheet: note, mood, spend, to-do, photo and scan" width="780" height="1688" loading="lazy"></div>
         <p>It sits at the end of the bar on every screen. <b>Snap, jot, log a mood or a spend</b>, then tuck it in. A draft survives if you close the sheet by accident.</p>
       </div>
       <div class="step" data-tilt>
         <div class="sticky note"><span class="n">2</span>it lands on today</div>
-        <div class="shot"><img src="img/today.jpg" alt="Today's page with scraps arranged like a collage" loading="lazy"></div>
+        <div class="shot"><img src="img/today.jpg" alt="Today's page with scraps arranged like a collage" width="780" height="1688" loading="lazy"></div>
         <p>Every scrap is a piece of paper on <b>today’s page</b>. Flip one over to write on the back. The back stays private even if you share the front.</p>
       </div>
       <div class="step" data-tilt>
         <div class="sticky note"><span class="n">3</span>months become pockets</div>
-        <div class="shot"><img src="img/pockets.jpg" alt="Pockets: the year as twelve folders, plus named eras" loading="lazy"></div>
+        <div class="shot"><img src="img/pockets.jpg" alt="Pockets: the year as twelve folders, plus named eras" width="780" height="1688" loading="lazy"></div>
         <p>The year is twelve folders. <b>Name an era</b>, a trip, exam week, a new job, and those days get a pocket of their own.</p>
       </div>
     </div>
@@ -572,7 +594,7 @@
         <div class="row"><span>sketchbook</span><span>22</span></div>
         <div class="row tot"><span>this week</span><span>32</span></div>
         <div class="scan">in the phone app: scan a receipt, it reads the total</div>
-        <p class="what">Type “12 lunch” and it’s filed. Spends sit on the page they belong to.</p>
+        <p class="what">Type “12 lunch” and it offers to file it. Spends sit on the page they belong to.</p>
       </div>
 
       <div class="todo" data-tilt>
@@ -616,6 +638,22 @@
       <p>A journal is the one place you should be able to write anything. So Pocketful doesn’t read your pages, doesn’t upload them, and doesn’t ask you to sign up before you can start.</p>
       <span class="rubber">STAYS ON YOUR DEVICE</span>
     </div></div>
+  </div>
+</section>
+
+<section id="questions" class="questions" aria-labelledby="questions-title">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <h2 class="headline" id="questions-title">Before <i>you start.</i></h2>
+    </div>
+    <dl class="qa" data-reveal>
+      <div><dt>Is it free?</dt><dd>Yes. No ads, no tracking, and nothing to pay for.</dd></div>
+      <div><dt>Do I need an account?</dt><dd>No. Open it and start writing. Signing in with Google is only for Circle, the private space you share with people you choose.</dd></div>
+      <div><dt>Where is my journal kept?</dt><dd>On your device, in the browser you open Pocketful with. It is not sent to us, and we cannot read it.</dd></div>
+      <div><dt>What if I clear my browser?</dt><dd>Clearing the browser’s saved data removes the journal. Download a copy from Your account first, and you can bring it back from that file.</dd></div>
+      <div><dt>Is there a phone app?</dt><dd>An Android app is on its way. Until then the browser version works on a phone, and you can add it to your home screen from the browser’s menu.</dd></div>
+      <div><dt>Does it sync between my devices?</dt><dd>Not yet. Each browser keeps its own journal. To move it, download a copy on one device and bring it back on the other.</dd></div>
+    </dl>
   </div>
 </section>
 
@@ -721,7 +759,11 @@
     if (inner) {
       var top = 10;
       var scraps = inner.querySelectorAll('.scrap, .sticky');
-      Array.prototype.forEach.call(scraps, function (el) { el.tabIndex = 0; el.setAttribute('role', 'img'); });
+      Array.prototype.forEach.call(scraps, function (el) {
+        el.tabIndex = 0; el.setAttribute('role', 'img');
+        // its own words, then what the arrow keys do: the written hint beside the scene is hidden from screen readers
+        el.setAttribute('aria-label', 'A loose scrap: ' + (el.innerText || el.textContent).replace(/\s+/g, ' ').trim() + '. Arrow keys move it.');
+      });
       function shift(el, dx, dy) {
         el.style.setProperty('--dx', dx + 'px'); el.style.setProperty('--dy', dy + 'px');
       }
@@ -775,6 +817,25 @@
     // Pockets open on tap for touch screens (hover handles the rest)
     var pockets = document.querySelector('.pockets');
     if (pockets) pockets.addEventListener('click', function () { pockets.classList.toggle('open'); });
+
+    // On a phone the three steps sit in a row that scrolls sideways: let the keyboard reach it, only while it scrolls
+    var steps = document.querySelector('.steps');
+    function stepsReach() { if (!steps) return; if (steps.scrollWidth > steps.clientWidth + 4) steps.tabIndex = 0; else steps.removeAttribute('tabindex'); }
+    stepsReach(); addEventListener('resize', stepsReach, { passive: true });
+
+    /* Opened from inside another app (a link in Instagram, say), the page is in that app's own
+       browser. A journal started there is kept inside that app, and is not there when the same
+       person later opens Pocketful in Chrome or Safari. So the line under the button says so. */
+    (function () {
+      var ua = navigator.userAgent || '';
+      var apps = [['Instagram', /Instagram/], ['Facebook', /FBAN|FBAV|FB_IAB/], ['TikTok', /TikTok|musical_ly|Bytedance/i],
+                  ['LinkedIn', /LinkedInApp/], ['Snapchat', /Snapchat/], ['Pinterest', /Pinterest/], ['Line', /\bLine\//]];
+      var app = null;
+      for (var i = 0; i < apps.length; i++) if (apps[i][1].test(ua)) { app = apps[i][0]; break; }
+      var note = document.querySelector('.open-note');
+      if (!app || !note) return;
+      note.textContent = 'You’re in ' + app + '’s own browser. For a journal that stays put, open this page in Chrome or Safari first: the menu at the top has “Open in browser”.';
+    })();
 
     // Sections lift off the desk as they scroll in
     var targets = document.querySelectorAll('[data-reveal]');
